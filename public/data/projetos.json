@@ -1,38 +1,57 @@
 [
   {
-    "id": "exemplo-site",
-    "exemplo": true,
-    "nome": "Site oficial da LAES",
-    "descricao": "O próprio site da Liga: HTML, CSS e JavaScript, com conteúdo atualizável por arquivos JSON.",
+    "id": "workshops",
+    "nome": "Workshops, oficinas e palestras",
+    "descricao": "Ações periódicas de capacitação prática e teórica em Engenharia de Software.",
     "status": "Em andamento",
-    "tags": ["HTML", "CSS", "JavaScript"],
-    "link": ""
+    "tags": [
+      "Contínuo",
+      "Capacitação"
+    ]
   },
   {
-    "id": "exemplo-a",
-    "exemplo": true,
-    "nome": "Projeto de exemplo A",
-    "descricao": "Registro de exemplo. Troque pelo nome e pela descrição de um projeto real da Liga.",
-    "status": "Planejado",
-    "tags": ["Python", "API"],
-    "link": ""
-  },
-  {
-    "id": "exemplo-b",
-    "exemplo": true,
-    "nome": "Projeto de exemplo B",
-    "descricao": "Registro de exemplo de projeto concluído, com link para o repositório.",
+    "id": "demoday",
+    "nome": "DEMODAY",
+    "descricao": "",
     "status": "Concluído",
-    "tags": ["Mobile", "Flutter"],
-    "link": ""
+    "tags": [
+      "Evento"
+    ]
   },
   {
-    "id": "exemplo-c",
-    "exemplo": true,
-    "nome": "Projeto de exemplo C",
-    "descricao": "Registro de exemplo. A busca procura no nome, na descrição e nas tags.",
-    "status": "Em andamento",
-    "tags": ["Dados", "Dashboard"],
-    "link": ""
+    "id": "the-wave-tour",
+    "nome": "The Wave Tour",
+    "descricao": "",
+    "status": "Concluído",
+    "tags": [
+      "Evento"
+    ]
+  },
+  {
+    "id": "fof",
+    "nome": "FOF",
+    "descricao": "",
+    "status": "Concluído",
+    "tags": [
+      "Evento"
+    ]
+  },
+  {
+    "id": "figma-party",
+    "nome": "Figma Party",
+    "descricao": "",
+    "status": "Concluído",
+    "tags": [
+      "Evento"
+    ]
+  },
+  {
+    "id": "hackarun",
+    "nome": "Hackarun",
+    "descricao": "",
+    "status": "Concluído",
+    "tags": [
+      "Evento"
+    ]
   }
 ]

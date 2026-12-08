@@ -3,88 +3,89 @@
     "nome": "Liga Acadêmica de Engenharia de Software",
     "sigla": "LAES",
     "instituicao": "UniCatólica — Centro Universitário Católica do Tocantins",
-    "resumo": "[conteúdo a confirmar pela LAES] A LAES reúne estudantes que querem ir além da sala de aula: estudar juntos, construir software de verdade e trocar experiência com quem já está no mercado.",
-    "fundacao": "[ano a confirmar pela LAES]",
-    "historia": "[conteúdo a confirmar pela LAES] Uma frase curta sobre como a Liga começou.",
-    "orientador": "[professor(a) orientador(a) a confirmar pela LAES]",
-    "missao": "[conteúdo a confirmar pela LAES]",
-    "visao": "[conteúdo a confirmar pela LAES]",
+    "resumo": "A LAES é uma organização acadêmica sem fins lucrativos vinculada ao curso de Engenharia de Software da UniCatólica (Palmas/TO). Seu objetivo é promover o ensino, a pesquisa e a extensão, complementando a formação dos estudantes por meio da integração entre teoria, prática, mercado de trabalho e comunidade.",
+    "fundacao": "13 de novembro de 2024",
+    "historia": "Fundada em 13 de novembro de 2024 por um grupo de estudantes e professores da UniCatólica para aproximar a sala de aula da prática profissional e fomentar a produção científica e tecnológica em Engenharia de Software.",
+    "orientador": "Prof. Me. Silvano Malfatti",
+    "missao": "Complementar a formação acadêmica em Engenharia de Software integrando ensino, pesquisa, extensão e prática de mercado.",
+    "visao": "Ser referência acadêmica em inovação e aplicação de soluções tecnológicas para problemas reais.",
     "valores": [
-      "[valor a confirmar pela LAES]",
-      "[valor a confirmar pela LAES]",
-      "[valor a confirmar pela LAES]"
+      "Trabalho em equipe",
+      "Liderança",
+      "Inovação",
+      "Impacto social",
+      "Compartilhamento de conhecimento"
     ],
     "linhaDoTempo": [
       {
-        "ano": "[ano a confirmar]",
+        "ano": "2024",
         "titulo": "Fundação da Liga",
-        "texto": "[conteúdo a confirmar pela LAES]"
+        "texto": "Em 13 de novembro de 2024, estudantes e professores da UniCatólica fundam a LAES para aproximar a sala de aula da prática profissional."
       },
       {
-        "ano": "[ano a confirmar]",
-        "titulo": "Primeiro evento aberto",
-        "texto": "[conteúdo a confirmar pela LAES]"
+        "ano": "Realizados",
+        "titulo": "Primeiros eventos",
+        "texto": "DEMODAY, The Wave Tour, FOF, Figma Party e Hackarun."
       },
       {
-        "ano": "[ano a confirmar]",
-        "titulo": "Lançamento do site oficial",
-        "texto": "[conteúdo a confirmar pela LAES]"
+        "ano": "Contínuo",
+        "titulo": "Workshops, oficinas e palestras",
+        "texto": "Ações periódicas de capacitação prática e teórica em Engenharia de Software, ao longo do semestre."
       }
-    ]
+    ],
+    "coordenacao": "Lucas Dias"
   },
   "contato": {
-    "email": "",
-    "instagram": "",
+    "email": "liga.engsoft@gmail.com",
+    "instagram": "https://www.instagram.com/laes.eng/",
     "linkedin": "",
     "github": "",
     "endereco": "UniCatólica — Palmas, Tocantins"
   },
   "formulario": {
     "endpoint": "",
-    "observacao": "Cole aqui a URL do Formspree (ex.: https://formspree.io/f/abcdwxyz). Vazio = o site abre o e-mail do visitante, se o e-mail da Liga estiver preenchido."
+    "observacao": "Opcional. As mensagens já chegam pelo Netlify Forms. Cole aqui uma URL do Formspree só se a Liga quiser usar outro serviço."
   },
   "processoSeletivo": {
     "aberto": false,
-    "periodo": "[período a confirmar pela LAES]",
+    "periodo": "Definido no edital divulgado pela diretoria",
     "linkInscricao": "",
     "requisitos": [
-      "[requisito a confirmar pela LAES]",
-      "[requisito a confirmar pela LAES]"
+      "Estar regularmente matriculado no curso de Engenharia de Software, a partir do 3º período",
+      "Possuir bom currículo acadêmico",
+      "Demonstrar interesse pela área",
+      "Ter disponibilidade para participar das atividades"
     ],
     "etapas": [
       {
+        "titulo": "Edital",
+        "texto": "A diretoria elabora e divulga um edital próprio com as datas, as vagas e as etapas da seleção."
+      },
+      {
         "titulo": "Inscrição",
-        "texto": "[conteúdo a confirmar pela LAES]"
+        "texto": "Quem atende aos pré-requisitos se inscreve no prazo e na forma indicados no edital."
       },
       {
-        "titulo": "Avaliação",
-        "texto": "[conteúdo a confirmar pela LAES]"
+        "titulo": "Seleção",
+        "texto": "As etapas de avaliação seguem o que estiver previsto no edital de cada processo."
       },
       {
-        "titulo": "Entrevista",
-        "texto": "[conteúdo a confirmar pela LAES]"
-      },
-      {
-        "titulo": "Resultado e integração",
-        "texto": "[conteúdo a confirmar pela LAES]"
+        "titulo": "Resultado",
+        "texto": "A diretoria divulga o resultado e recebe os novos membros nas atividades da Liga."
       }
     ],
     "faq": [
       {
-        "pergunta": "Preciso já saber programar para entrar?",
-        "resposta": "[resposta a confirmar pela LAES]"
+        "pergunta": "Quem pode participar do processo seletivo?",
+        "resposta": "Estudantes regularmente matriculados no curso de Engenharia de Software da UniCatólica, a partir do 3º período."
       },
       {
-        "pergunta": "Alunos de outros cursos podem participar?",
-        "resposta": "[resposta a confirmar pela LAES]"
+        "pergunta": "Quando abre o próximo processo seletivo?",
+        "resposta": "As datas saem no edital divulgado pela diretoria. Acompanhe o Instagram @laes.eng ou escreva para liga.engsoft@gmail.com."
       },
       {
-        "pergunta": "Quanto tempo por semana a Liga exige?",
-        "resposta": "[resposta a confirmar pela LAES]"
-      },
-      {
-        "pergunta": "A participação conta como horas complementares?",
-        "resposta": "[resposta a confirmar pela LAES]"
+        "pergunta": "O que a Liga avalia na seleção?",
+        "resposta": "Currículo acadêmico, interesse pela área e disponibilidade para participar das atividades, conforme o edital."
       }
     ]
   }

@@ -1,40 +1,32 @@
 {
   "diretoria": [
     {
-      "nome": "[nome a confirmar pela LAES]",
-      "cargo": "Presidência",
-      "foto": "",
-      "linkedin": ""
+      "nome": "Amanda Victória Borges Silva",
+      "cargo": "Presidente"
     },
     {
-      "nome": "[nome a confirmar pela LAES]",
-      "cargo": "Vice-presidência",
-      "foto": "",
-      "linkedin": ""
+      "nome": "Marcos Vinicius Muniz Arruda",
+      "cargo": "Vice-Presidente"
     },
     {
-      "nome": "[nome a confirmar pela LAES]",
-      "cargo": "Diretoria de Projetos",
-      "foto": "",
-      "linkedin": ""
+      "nome": "Davi Abreu de Almeida",
+      "cargo": "Secretário Geral"
     },
     {
-      "nome": "[nome a confirmar pela LAES]",
-      "cargo": "Diretoria de Eventos",
-      "foto": "",
-      "linkedin": ""
+      "nome": "Emilly Vitória dos Santos Reis",
+      "cargo": "Tech Lead de Eventos"
     },
     {
-      "nome": "[nome a confirmar pela LAES]",
-      "cargo": "Diretoria de Comunicação",
-      "foto": "",
-      "linkedin": ""
+      "nome": "Elias Laignier Santos de Oliveira",
+      "cargo": "Diretoria de Extensão, Pesquisa e Ensino"
     },
     {
-      "nome": "[nome a confirmar pela LAES]",
-      "cargo": "Professor(a) orientador(a)",
-      "foto": "",
-      "linkedin": ""
+      "nome": "Willian Douglas Lima Ribeiro Pugas",
+      "cargo": "Diretoria de Marketing"
+    },
+    {
+      "nome": "Prof. Me. Silvano Malfatti",
+      "cargo": "Tutor da Liga"
     }
   ],
   "membros": []
