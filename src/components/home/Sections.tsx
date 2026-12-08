@@ -435,7 +435,7 @@ export function FinalCTA() {
             <div aria-hidden className="absolute inset-0 -z-10 bg-grid [mask-image:radial-gradient(ellipse_at_center,#000_20%,transparent_70%)] [-webkit-mask-image:radial-gradient(ellipse_at_center,#000_20%,transparent_70%)]" />
             <div aria-hidden className="absolute -bottom-32 left-1/2 -z-10 h-80 w-[700px] max-w-[200vw] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,var(--glow),transparent)] blur-2xl" />
             <div className="mx-auto max-w-2xl text-center">
-              <img src={logoUrl} alt="" width={64} height={64} className="mx-auto size-16 rounded-full ring-1 ring-line" />
+              <img src={logoUrl} alt="" width={64} height={64} className="mx-auto size-16" />
               <h2 id="cta-titulo" className="mt-6 text-[clamp(2rem,6vw,3rem)] font-semibold leading-[1.05] text-gradient">
                 Seu primeiro projeto em equipe pode começar este semestre.
               </h2>

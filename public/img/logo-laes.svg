@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 940" role="img" aria-label="Logo da LAES">
   <circle cx="470" cy="470" r="470" fill="#fff"/>
-  <circle cx="470" cy="470" r="456" fill="#211752"/>
+  <circle cx="470" cy="470" r="444" fill="#211752"/>
   <text x="470" y="194" fill="#fff" font-family="Geist, 'Geist Variable', Montserrat, Arial, sans-serif" font-size="38" font-weight="400" letter-spacing="5" text-anchor="middle">LIGA ACADÊMICA</text>
   <g fill="none" stroke="#fff" stroke-linejoin="round" stroke-linecap="round">
     <!-- escudo -->
