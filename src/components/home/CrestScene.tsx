@@ -279,8 +279,8 @@ export function CrestScene({ className }: { className?: string }) {
       </div>
 
       {mode === "3d" && (
-        <div className="flex items-center justify-between gap-2 border-t border-line px-3 py-2.5 sm:px-4">
-          <div role="group" aria-label="Escolher forma da animação" className="flex min-w-0 gap-1.5 overflow-x-auto scrollbar-none">
+        <div className="flex items-center gap-2 border-t border-line px-3 py-2.5 sm:px-4">
+          <div role="group" aria-label="Escolher forma da animação" className="flex min-w-0 flex-1 flex-wrap gap-1.5">
             {SHAPES.map((s, i) => (
               <button
                 key={s.key}
@@ -288,7 +288,7 @@ export function CrestScene({ className }: { className?: string }) {
                 aria-pressed={current === i}
                 onClick={() => api.current?.morphTo(i)}
                 className={cn(
-                  "inline-flex h-9 shrink-0 items-center rounded-full border px-3.5 text-xs font-medium transition-colors",
+                  "inline-flex h-9 shrink-0 items-center rounded-full border px-3 text-xs font-medium transition-colors",
                   current === i ? "border-accent bg-accent text-on-accent" : "border-line text-muted hover:border-line-strong hover:text-fg"
                 )}
               >
@@ -300,10 +300,11 @@ export function CrestScene({ className }: { className?: string }) {
             type="button"
             aria-pressed={paused}
             onClick={() => { const p = !paused; setPaused(p); api.current?.setPaused(p); }}
-            className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full border border-line px-3.5 text-xs font-medium text-muted hover:text-fg"
+            aria-label={paused ? "Retomar animação" : "Pausar animação"}
+            title={paused ? "Retomar animação" : "Pausar animação"}
+            className="grid size-9 shrink-0 place-items-center self-start rounded-full border border-line text-muted hover:border-line-strong hover:text-fg"
           >
-            {paused ? <Play className="size-3" aria-hidden /> : <Pause className="size-3" aria-hidden />}
-            <span className="max-sm:sr-only">{paused ? "Retomar animação" : "Pausar animação"}</span>
+            {paused ? <Play className="size-3.5" aria-hidden /> : <Pause className="size-3.5" aria-hidden />}
           </button>
         </div>
       )}
