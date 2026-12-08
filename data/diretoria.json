@@ -1,0 +1,33 @@
+{
+  "diretoria": [
+    {
+      "nome": "Amanda Victória Borges Silva",
+      "cargo": "Presidente"
+    },
+    {
+      "nome": "Marcos Vinicius Muniz Arruda",
+      "cargo": "Vice-Presidente"
+    },
+    {
+      "nome": "Davi Abreu de Almeida",
+      "cargo": "Secretário Geral"
+    },
+    {
+      "nome": "Emilly Vitória dos Santos Reis",
+      "cargo": "Tech Lead de Eventos"
+    },
+    {
+      "nome": "Elias Laignier Santos de Oliveira",
+      "cargo": "Diretoria de Extensão, Pesquisa e Ensino"
+    },
+    {
+      "nome": "Willian Douglas Lima Ribeiro Pugas",
+      "cargo": "Diretoria de Marketing"
+    },
+    {
+      "nome": "Prof. Me. Silvano Malfatti",
+      "cargo": "Tutor da Liga"
+    }
+  ],
+  "membros": []
+}

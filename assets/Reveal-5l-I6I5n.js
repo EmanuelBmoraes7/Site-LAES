@@ -1,0 +1,1 @@
+import{Dt as e,w as t}from"./main-BHQw2wp6.js";var n=e();function r({children:e,className:r,delay:i=0,as:a=`div`}){let o=a===`li`?t.li:t.div;return(0,n.jsx)(o,{className:r,initial:{opacity:0,y:14},whileInView:{opacity:1,y:0},viewport:{once:!0,margin:`-60px`},transition:{duration:.6,delay:i,ease:[.16,1,.3,1]},children:e})}export{r as t};

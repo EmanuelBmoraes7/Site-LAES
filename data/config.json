@@ -1,0 +1,92 @@
+{
+  "liga": {
+    "nome": "Liga Acadêmica de Engenharia de Software",
+    "sigla": "LAES",
+    "instituicao": "UniCatólica — Centro Universitário Católica do Tocantins",
+    "resumo": "A LAES é uma organização acadêmica sem fins lucrativos vinculada ao curso de Engenharia de Software da UniCatólica (Palmas/TO). Seu objetivo é promover o ensino, a pesquisa e a extensão, complementando a formação dos estudantes por meio da integração entre teoria, prática, mercado de trabalho e comunidade.",
+    "fundacao": "13 de novembro de 2024",
+    "historia": "Fundada em 13 de novembro de 2024 por um grupo de estudantes e professores da UniCatólica para aproximar a sala de aula da prática profissional e fomentar a produção científica e tecnológica em Engenharia de Software.",
+    "orientador": "Prof. Me. Silvano Malfatti",
+    "missao": "Complementar a formação acadêmica em Engenharia de Software integrando ensino, pesquisa, extensão e prática de mercado.",
+    "visao": "Ser referência acadêmica em inovação e aplicação de soluções tecnológicas para problemas reais.",
+    "valores": [
+      "Trabalho em equipe",
+      "Liderança",
+      "Inovação",
+      "Impacto social",
+      "Compartilhamento de conhecimento"
+    ],
+    "linhaDoTempo": [
+      {
+        "ano": "2024",
+        "titulo": "Fundação da Liga",
+        "texto": "Em 13 de novembro de 2024, estudantes e professores da UniCatólica fundam a LAES para aproximar a sala de aula da prática profissional."
+      },
+      {
+        "ano": "Realizados",
+        "titulo": "Primeiros eventos",
+        "texto": "DEMODAY, The Wave Tour, FOF, Figma Party e Hackarun."
+      },
+      {
+        "ano": "Contínuo",
+        "titulo": "Workshops, oficinas e palestras",
+        "texto": "Ações periódicas de capacitação prática e teórica em Engenharia de Software, ao longo do semestre."
+      }
+    ],
+    "coordenacao": "Lucas Dias"
+  },
+  "contato": {
+    "email": "liga.engsoft@gmail.com",
+    "instagram": "https://www.instagram.com/laes.eng/",
+    "linkedin": "",
+    "github": "",
+    "endereco": "UniCatólica — Palmas, Tocantins"
+  },
+  "formulario": {
+    "endpoint": "",
+    "observacao": "Opcional. As mensagens já chegam pelo Netlify Forms. Cole aqui uma URL do Formspree só se a Liga quiser usar outro serviço."
+  },
+  "processoSeletivo": {
+    "aberto": false,
+    "periodo": "Definido no edital divulgado pela diretoria",
+    "linkInscricao": "",
+    "requisitos": [
+      "Estar regularmente matriculado no curso de Engenharia de Software, a partir do 3º período",
+      "Possuir bom currículo acadêmico",
+      "Demonstrar interesse pela área",
+      "Ter disponibilidade para participar das atividades"
+    ],
+    "etapas": [
+      {
+        "titulo": "Edital",
+        "texto": "A diretoria elabora e divulga um edital próprio com as datas, as vagas e as etapas da seleção."
+      },
+      {
+        "titulo": "Inscrição",
+        "texto": "Quem atende aos pré-requisitos se inscreve no prazo e na forma indicados no edital."
+      },
+      {
+        "titulo": "Seleção",
+        "texto": "As etapas de avaliação seguem o que estiver previsto no edital de cada processo."
+      },
+      {
+        "titulo": "Resultado",
+        "texto": "A diretoria divulga o resultado e recebe os novos membros nas atividades da Liga."
+      }
+    ],
+    "faq": [
+      {
+        "pergunta": "Quem pode participar do processo seletivo?",
+        "resposta": "Estudantes regularmente matriculados no curso de Engenharia de Software da UniCatólica, a partir do 3º período."
+      },
+      {
+        "pergunta": "Quando abre o próximo processo seletivo?",
+        "resposta": "As datas saem no edital divulgado pela diretoria. Acompanhe o Instagram @laes.eng ou escreva para liga.engsoft@gmail.com."
+      },
+      {
+        "pergunta": "O que a Liga avalia na seleção?",
+        "resposta": "Currículo acadêmico, interesse pela área e disponibilidade para participar das atividades, conforme o edital."
+      }
+    ]
+  }
+}

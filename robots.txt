@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://laes-unicatolica.netlify.app/sitemap.xml

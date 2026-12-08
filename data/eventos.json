@@ -1,0 +1,40 @@
+[
+  {
+    "id": "workshops",
+    "titulo": "Workshops, oficinas e palestras",
+    "tipo": "Capacitação",
+    "quando": "Ao longo do semestre",
+    "descricao": "Ações periódicas de capacitação prática e teórica em Engenharia de Software. As datas de cada encontro são divulgadas no Instagram @laes.eng.",
+    "inscricao": true
+  },
+  {
+    "id": "demoday",
+    "titulo": "DEMODAY",
+    "tipo": "Evento",
+    "realizado": true
+  },
+  {
+    "id": "the-wave-tour",
+    "titulo": "The Wave Tour",
+    "tipo": "Evento",
+    "realizado": true
+  },
+  {
+    "id": "fof",
+    "titulo": "FOF",
+    "tipo": "Evento",
+    "realizado": true
+  },
+  {
+    "id": "figma-party",
+    "titulo": "Figma Party",
+    "tipo": "Evento",
+    "realizado": true
+  },
+  {
+    "id": "hackarun",
+    "titulo": "Hackarun",
+    "tipo": "Evento",
+    "realizado": true
+  }
+]

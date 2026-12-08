@@ -1,0 +1,57 @@
+[
+  {
+    "id": "workshops",
+    "nome": "Workshops, oficinas e palestras",
+    "descricao": "Ações periódicas de capacitação prática e teórica em Engenharia de Software.",
+    "status": "Em andamento",
+    "tags": [
+      "Contínuo",
+      "Capacitação"
+    ]
+  },
+  {
+    "id": "demoday",
+    "nome": "DEMODAY",
+    "descricao": "",
+    "status": "Concluído",
+    "tags": [
+      "Evento"
+    ]
+  },
+  {
+    "id": "the-wave-tour",
+    "nome": "The Wave Tour",
+    "descricao": "",
+    "status": "Concluído",
+    "tags": [
+      "Evento"
+    ]
+  },
+  {
+    "id": "fof",
+    "nome": "FOF",
+    "descricao": "",
+    "status": "Concluído",
+    "tags": [
+      "Evento"
+    ]
+  },
+  {
+    "id": "figma-party",
+    "nome": "Figma Party",
+    "descricao": "",
+    "status": "Concluído",
+    "tags": [
+      "Evento"
+    ]
+  },
+  {
+    "id": "hackarun",
+    "nome": "Hackarun",
+    "descricao": "",
+    "status": "Concluído",
+    "tags": [
+      "Evento"
+    ]
+  }
+]
