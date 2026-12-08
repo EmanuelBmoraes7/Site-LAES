@@ -1,0 +1,191 @@
+@import "tailwindcss";
+@import "@fontsource-variable/geist";
+@import "@fontsource-variable/geist-mono";
+
+/* Modo escuro controlado pela classe .dark no <html> (toggle salvo no localStorage) */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ---------- Tokens de tema ----------
+   Os valores mudam entre claro/escuro; o Tailwind só enxerga os nomes
+   (bg-bg, text-fg, border-line, text-accent...). */
+:root {
+  /* Modo claro: lavanda + violeta profundo */
+  --bg: #f7f5ff;
+  --bg-elevated: #ffffff;
+  --surface: rgba(255, 255, 255, 0.75);
+  --surface-strong: #ffffff;
+  --line: rgba(31, 23, 80, 0.1);
+  --line-strong: rgba(31, 23, 80, 0.2);
+  --fg: #1a1443;
+  --muted: #4e4876;
+  --faint: #66608c;
+  --accent: #6d28d9;
+  --accent-soft: rgba(109, 40, 217, 0.1);
+  --accent-2: #0e7490;
+  --accent-3: #1f1750;
+  --on-accent: #ffffff;
+  --glow: rgba(109, 40, 217, 0.13);
+  --grid: rgba(31, 23, 80, 0.05);
+  --pending: #8a5a00;
+  --pending-bg: #fff4d6;
+  color-scheme: light;
+}
+
+.dark {
+  /* Modo escuro: violeta-noite derivado do marinho do escudo (#1F1750) */
+  --bg: #0b0820;
+  --bg-elevated: #120e2e;
+  --surface: rgba(167, 139, 250, 0.05);
+  --surface-strong: rgba(167, 139, 250, 0.1);
+  --line: rgba(196, 181, 253, 0.12);
+  --line-strong: rgba(196, 181, 253, 0.24);
+  --fg: #f4f1ff;
+  --muted: #b4acd6;
+  --faint: #938bb9;
+  --accent: #a78bfa;
+  --accent-soft: rgba(167, 139, 250, 0.14);
+  --accent-2: #22d3ee;
+  --accent-3: #1f1750;
+  --on-accent: #160f35;
+  --glow: rgba(139, 92, 246, 0.24);
+  --grid: rgba(196, 181, 253, 0.05);
+  --pending: #fcd34d;
+  --pending-bg: rgba(251, 191, 36, 0.13);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-bg-elevated: var(--bg-elevated);
+  --color-surface: var(--surface);
+  --color-surface-strong: var(--surface-strong);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-2: var(--accent-2);
+  --color-accent-3: var(--accent-3);
+  --color-on-accent: var(--on-accent);
+  --color-pending: var(--pending);
+  --color-pending-bg: var(--pending-bg);
+
+  --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono Variable", ui-monospace, monospace;
+}
+
+@theme {
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ---------- Base ---------- */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+  }
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-sans);
+    font-feature-settings: "ss01", "cv11";
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    transition: background-color 0.3s, color 0.3s;
+  }
+  ::selection { background: var(--accent); color: var(--on-accent); }
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  h1, h2, h3 { text-wrap: balance; letter-spacing: -0.025em; }
+  p { text-wrap: pretty; }
+}
+
+/* ---------- Utilitários próprios ---------- */
+@utility glass {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+}
+
+/* fundo em grade sutil, usado no hero e no CTA */
+@utility bg-grid {
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+/* brilho que segue o mouse nos cards (variáveis --x/--y definidas no GlassCard) */
+@utility spotlight {
+  position: relative;
+  isolation: isolate;
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(420px circle at var(--x, 50%) var(--y, 50%), var(--glow), transparent 45%);
+    opacity: 0;
+    transition: opacity 0.3s;
+    z-index: -1;
+    pointer-events: none;
+  }
+  &:hover::before { opacity: 1; }
+}
+
+/* borda com gradiente animado no hover (cards de projeto e pesquisa) */
+@utility gradient-border {
+  &::after {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(135deg, var(--accent), transparent 40%, transparent 60%, var(--accent));
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0;
+    transition: opacity 0.35s;
+    pointer-events: none;
+  }
+  &:hover::after, &:focus-within::after { opacity: 1; }
+}
+
+@utility text-gradient {
+  background: linear-gradient(100deg, var(--fg) 35%, var(--accent) 80%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility scrollbar-none {
+  scrollbar-width: none;
+  &::-webkit-scrollbar { display: none; }
+}
+
+/* conteúdo provisório "[… a confirmar pela LAES]" */
+@utility pending {
+  background: var(--pending-bg);
+  color: var(--pending);
+  border-radius: 4px;
+  padding: 0 0.3em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+/* transição entre páginas (Chrome/Edge 126+, Safari 18.2+) */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  header { view-transition-name: site-header; }
+}
