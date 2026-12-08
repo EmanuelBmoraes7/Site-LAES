@@ -22,7 +22,7 @@ const NODES: Node[] = [
   { id: "estudos", label: "estudos", x: 0.666, y: 0.12, kind: "service" },
   { id: "projetos", label: "projetos", x: 0.666, y: 0.38, kind: "service" },
   { id: "eventos", label: "eventos", x: 0.666, y: 0.64, kind: "service" },
-  { id: "hack", label: "hackathons", x: 0.666, y: 0.9, kind: "service" },
+  { id: "hack", label: "workshops", x: 0.666, y: 0.9, kind: "service" },
   { id: "port", label: "portfólio", x: 1, y: 0.22, kind: "data" },
   { id: "com", label: "comunidade", x: 1, y: 0.54, kind: "data" },
   { id: "car", label: "carreira", x: 1, y: 0.86, kind: "data" },

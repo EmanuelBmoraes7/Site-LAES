@@ -3,7 +3,7 @@
 export type Config = {
   liga: {
     nome: string; sigla: string; instituicao: string; resumo: string;
-    fundacao: string; historia: string; orientador: string;
+    fundacao: string; historia: string; orientador: string; coordenacao?: string;
     missao: string; visao: string; valores: string[];
     linhaDoTempo?: { ano: string; titulo: string; texto: string }[];
   };
@@ -18,12 +18,14 @@ export type Config = {
 };
 
 export type Evento = {
-  id: string; exemplo?: boolean; titulo: string; tipo: string; data: string;
+  id: string; exemplo?: boolean; titulo: string; tipo: string;
+  /** "AAAA-MM-DD". Sem data: use "realizado": true (já aconteceu) ou "quando" (ex.: "Ao longo do semestre"). */
+  data?: string; realizado?: boolean; quando?: string;
   horario?: string; local?: string; descricao?: string; inscricao?: boolean; vagas?: number;
 };
 
 export type Projeto = {
-  id: string; exemplo?: boolean; nome: string; descricao: string;
+  id: string; exemplo?: boolean; nome: string; descricao?: string;
   status: string; tags?: string[]; link?: string;
 };
 

@@ -22,7 +22,7 @@ export function InscricaoDialog({ evento, onClose }: { evento: Evento | null; on
     if (!form.checkValidity()) { form.reportValidity(); return; }
     setSending(true);
     try {
-      const msg = await submitForm(form, { evento: evento!.titulo, data_evento: evento!.data, _subject: `Inscrição: ${evento!.titulo}` }, "inscricao");
+      const msg = await submitForm(form, { evento: evento!.titulo, data_evento: evento!.data ?? evento!.quando ?? "", _subject: `Inscrição: ${evento!.titulo}` }, "inscricao");
       setStatus({ ok: true, msg });
       form.reset();
     } catch (err) {

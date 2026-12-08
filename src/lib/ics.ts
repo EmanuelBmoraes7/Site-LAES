@@ -2,6 +2,7 @@ import type { Evento } from "../data/types";
 
 /** Gera e baixa um .ics (Google Agenda, Outlook, iPhone) para o evento. */
 export function downloadICS(ev: Evento) {
+  if (!ev.data) return;
   const [y, m, d] = ev.data.split("-");
   const [hh, mm] = (ev.horario || "09:00").split(":");
   const pad = (n: number) => String(n).padStart(2, "0");

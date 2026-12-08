@@ -29,7 +29,7 @@ export default function Diretoria() {
                   {data.membros.map((p, i) => <li key={i}><PersonCard p={p} index={i + 3} /></li>)}
                 </ul>
               ) : (
-                <Empty title="Lista de membros a confirmar pela LAES">Os membros aparecem aqui quando autorizarem a publicação do nome.</Empty>
+                <Empty title="Membros">Os demais membros aparecem aqui depois de autorizarem a publicação do nome.</Empty>
               )}
             </section>
           </>

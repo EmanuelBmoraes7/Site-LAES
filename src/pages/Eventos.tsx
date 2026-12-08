@@ -8,7 +8,7 @@ import { Container } from "../components/ui/Container";
 import { Empty, LoadError, Loading } from "../components/ui/States";
 import type { Evento } from "../data/types";
 import { useJSON } from "../lib/data";
-import { cn, isPast, normalize } from "../lib/utils";
+import { chaveData, cn, eventoRealizado, normalize } from "../lib/utils";
 import { useQueryParam } from "../lib/useQueryParam";
 
 type Periodo = "proximos" | "realizados" | "todos";
@@ -25,15 +25,15 @@ export default function Eventos() {
 
   const tipos = useMemo(() => [...new Set((data ?? []).map((e) => e.tipo))].sort(), [data]);
   const lista = (data ?? [])
-    .filter((e) => periodo === "todos" || (periodo === "proximos" ? !isPast(e.data) : isPast(e.data)))
+    .filter((e) => periodo === "todos" || (periodo === "proximos" ? !eventoRealizado(e) : eventoRealizado(e)))
     .filter((e) => !tipo || e.tipo === tipo)
-    .filter((e) => !q.trim() || normalize([e.titulo, e.descricao, e.local, e.tipo].join(" ")).includes(normalize(q.trim())))
-    .sort((a, b) => (periodo === "realizados" ? b.data.localeCompare(a.data) : a.data.localeCompare(b.data)));
+    .filter((e) => !q.trim() || normalize([e.titulo, e.descricao, e.local, e.tipo, e.quando].join(" ")).includes(normalize(q.trim())))
+    .sort((a, b) => (periodo === "realizados" ? chaveData(b).localeCompare(chaveData(a)) : chaveData(a).localeCompare(chaveData(b))));
 
   return (
     <>
       <PageHero crumb="Eventos" title="Eventos e agenda">
-        Palestras, minicursos, hackathons e visitas técnicas. Filtre, inscreva-se e adicione à sua agenda.
+        Workshops, oficinas, palestras e os eventos da Liga. Filtre, inscreva-se e adicione à sua agenda.
       </PageHero>
       <Container className="py-16 sm:py-20">
         <div className="mb-6 grid gap-3 lg:grid-cols-[1fr_auto_auto] lg:items-center">

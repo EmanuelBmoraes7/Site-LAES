@@ -35,8 +35,9 @@ export default function Sobre() {
                     ["Nome", `${liga.nome} (${liga.sigla})`],
                     ["Instituição", liga.instituicao],
                     ["Fundação", liga.fundacao],
-                    ["Orientação", liga.orientador],
-                  ].map(([k, v]) => (
+                    ["Tutor da Liga", liga.orientador],
+                    ["Coordenação do curso", liga.coordenacao ?? ""],
+                  ].filter(([, v]) => v).map(([k, v]) => (
                     <div key={k} className="flex flex-col gap-1 px-6 py-4 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
                       <dt className="text-sm text-faint">{k}</dt>
                       <dd className="font-medium text-fg sm:text-right"><Txt value={v} /></dd>

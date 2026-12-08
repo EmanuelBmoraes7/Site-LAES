@@ -6,7 +6,7 @@ import {
 } from "lucide-react";
 import type { Config, Diretoria, Evento, Noticia, Projeto } from "../../data/types";
 import { useJSON } from "../../lib/data";
-import { MESES, cn, isPast, parseDate, slugStatus } from "../../lib/utils";
+import { MESES, chaveData, cn, eventoRealizado, parseDate, slugStatus } from "../../lib/utils";
 import { NewsCard } from "../content/NewsCard";
 import { PersonCard } from "../content/PersonCard";
 import { ProjectCard } from "../content/ProjectCard";
@@ -27,7 +27,7 @@ const MOTIVOS = [
   { icon: Hammer, title: "Aprenda construindo", text: "Projetos em equipe com repositório, revisão de código e entrega, do jeito que se trabalha numa empresa." },
   { icon: GitBranch, title: "Portfólio de verdade", text: "Saia com repositórios e projetos para mostrar em entrevistas, não só com certificados." },
   { icon: Users, title: "Gente que gosta do mesmo que você", text: "Estude com colegas de vários períodos e aprenda com quem já passou pelas mesmas dúvidas." },
-  { icon: Mic, title: "Palestras e minicursos", text: "Participe e ajude a organizar eventos abertos a toda a UniCatólica." },
+  { icon: Mic, title: "Workshops, oficinas e palestras", text: "Capacitação prática e teórica em Engenharia de Software ao longo do semestre." },
   { icon: Building2, title: "Perto do mercado", text: "A Liga aproxima estudantes de empresas e profissionais da área por meio de eventos e desafios." },
   { icon: Flag, title: "Liderança na prática", text: "Coordenar um projeto ou um evento ensina o que a sala de aula não ensina." },
 ];
@@ -67,7 +67,7 @@ export function AboutLiga() {
             <>
               <p className="mt-5 text-lg leading-relaxed text-muted"><Txt value={liga.resumo} /></p>
               <dl className="glass mt-8 divide-y divide-line rounded-2xl">
-                {[["Fundação", liga.fundacao], ["Orientação", liga.orientador], ["Instituição", "UniCatólica, Palmas (TO)"]].map(([k, v]) => (
+                {[["Fundação", liga.fundacao], ["Tutor", liga.orientador], ["Coordenação do curso", liga.coordenacao ?? ""], ["Instituição", "UniCatólica, Palmas (TO)"]].filter(([, v]) => v).map(([k, v]) => (
                   <div key={k} className="flex flex-col gap-1 px-5 py-4 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
                     <dt className="text-sm text-faint">{k}</dt>
                     <dd className="font-medium text-fg sm:text-right"><Txt value={v} /></dd>
@@ -88,9 +88,9 @@ export function AboutLiga() {
 
 /* ---------- Frentes (cards com borda em gradiente e temas no hover) ---------- */
 const FRENTES = [
-  { icon: BookOpen, sigla: "estudos", title: "Estudar em grupo", text: "Grupos de estudo sobre arquitetura, testes, boas práticas e as tecnologias que o mercado pede.", tags: ["Grupos de estudo", "Trilhas", "Desafios"] },
-  { icon: Code2, sigla: "projetos", title: "Construir projetos", text: "Software de verdade, com repositório, revisão de código e entrega.", tags: ["GitHub", "Code review", "Deploy"] },
-  { icon: Megaphone, sigla: "eventos", title: "Levar para a comunidade", text: "Palestras, minicursos, hackathons e visitas técnicas abertos a toda a UniCatólica.", tags: ["Palestras", "Minicursos", "Hackathons"] },
+  { icon: BookOpen, sigla: "ensino", title: "Ensino", text: "Workshops, oficinas e palestras de capacitação prática e teórica em Engenharia de Software.", tags: ["Workshops", "Oficinas", "Palestras"] },
+  { icon: Code2, sigla: "pesquisa", title: "Pesquisa", text: "Fomento à produção científica e tecnológica, com soluções para problemas reais.", tags: ["Produção científica", "Inovação"] },
+  { icon: Megaphone, sigla: "extensão", title: "Extensão", text: "Eventos como DEMODAY, The Wave Tour, FOF, Figma Party e Hackarun, que aproximam a Liga do mercado e da comunidade.", tags: ["Eventos", "Mercado", "Comunidade"] },
 ];
 
 export function Frentes() {
@@ -251,7 +251,7 @@ export function NewsAgenda() {
   const noticias = useJSON<Noticia[]>("noticias.json");
   const eventos = useJSON<Evento[]>("eventos.json");
   const news = useMemo(() => (noticias.data ?? []).slice().sort((a, b) => b.data.localeCompare(a.data)).slice(0, 3), [noticias.data]);
-  const agenda = useMemo(() => (eventos.data ?? []).filter((e) => !isPast(e.data)).sort((a, b) => a.data.localeCompare(b.data)).slice(0, 4), [eventos.data]);
+  const agenda = useMemo(() => (eventos.data ?? []).filter((e) => !eventoRealizado(e)).sort((a, b) => chaveData(a).localeCompare(chaveData(b))).slice(0, 4), [eventos.data]);
 
   return (
     <section aria-labelledby="noticias-titulo" className={sec}>
@@ -275,13 +275,17 @@ export function NewsAgenda() {
             {eventos.error ? <LoadError message={eventos.error} /> : !eventos.data ? <Loading count={1} h="h-80" /> : agenda.length ? (
               <ol className="glass divide-y divide-line rounded-2xl">
                 {agenda.map((e) => {
-                  const d = parseDate(e.data);
+                  const d = e.data ? parseDate(e.data) : null;
                   return (
                     <li key={e.id} className="relative flex gap-4 p-5 transition-colors hover:bg-surface-strong">
-                      <time dateTime={e.data} className="flex w-12 shrink-0 flex-col items-center rounded-xl border border-line bg-bg/50 py-2 leading-none">
-                        <span className="text-xl font-semibold text-fg">{String(d.getDate()).padStart(2, "0")}</span>
-                        <span className="mt-1 text-xs text-muted">{MESES[d.getMonth()]}</span>
-                      </time>
+                      {d ? (
+                        <time dateTime={e.data} className="flex w-12 shrink-0 flex-col items-center rounded-xl border border-line bg-bg/50 py-2 leading-none">
+                          <span className="text-xl font-semibold text-fg">{String(d.getDate()).padStart(2, "0")}</span>
+                          <span className="mt-1 text-xs text-muted">{MESES[d.getMonth()]}</span>
+                        </time>
+                      ) : (
+                        <span aria-hidden className="grid h-12 w-12 shrink-0 place-items-center rounded-xl border border-line bg-bg/50 text-accent"><CalendarDays className="size-5" /></span>
+                      )}
                       <div className="min-w-0">
                         <div className="flex flex-wrap items-center gap-2">
                           <p className="font-mono text-xs text-accent-2">{e.tipo}</p>
@@ -291,6 +295,7 @@ export function NewsAgenda() {
                           <a href={`eventos.html?q=${encodeURIComponent(e.titulo)}`} className="after:absolute after:inset-0 focus-visible:outline-none"><Txt value={e.titulo} /></a>
                         </h4>
                         <p className="mt-1.5 flex flex-wrap gap-x-3 gap-y-1 text-sm text-muted">
+                          {!d && e.quando && <span>{e.quando}</span>}
                           {e.horario && <span className="inline-flex items-center gap-1"><Clock className="size-3.5" aria-hidden />{e.horario}</span>}
                           {e.local && <span className="inline-flex min-w-0 items-center gap-1"><MapPin className="size-3.5 shrink-0" aria-hidden /><span><Txt value={e.local} /></span></span>}
                         </p>

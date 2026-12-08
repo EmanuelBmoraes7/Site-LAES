@@ -38,7 +38,7 @@ export function ProjectCard({ p }: { p: Projeto }) {
           {p.exemplo && <ExampleBadge />}
         </div>
         <h3 className="mt-3 text-lg font-semibold text-fg"><Txt value={p.nome} /></h3>
-        <p className="mt-2 flex-1 leading-relaxed text-muted"><Txt value={p.descricao} /></p>
+        {p.descricao ? <p className="mt-2 flex-1 leading-relaxed text-muted"><Txt value={p.descricao} /></p> : <div className="flex-1" />}
         {!!p.tags?.length && (
           <ul className="mt-5 flex flex-wrap gap-1.5" aria-label="Tecnologias">
             {p.tags.map((t) => <li key={t} className="rounded-md bg-accent-soft px-2 py-0.5 font-mono text-xs text-accent">{t}</li>)}

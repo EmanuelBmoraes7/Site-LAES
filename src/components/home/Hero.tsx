@@ -3,7 +3,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { PERSONAS, type PersonaId } from "../../data/nav";
 import type { Config, Evento, Projeto } from "../../data/types";
 import { useJSON } from "../../lib/data";
-import { formatDate, isPast } from "../../lib/utils";
+import { eventoRealizado, formatDate } from "../../lib/utils";
 import { Button } from "../ui/Button";
 import { Container } from "../ui/Container";
 import { Txt } from "../ui/Txt";
@@ -22,14 +22,14 @@ export function Hero() {
   const { data: eventos } = useJSON<Evento[]>("eventos.json");
   const { data: projetos } = useJSON<Projeto[]>("projetos.json");
   const { data: config } = useJSON<Config>("config.json");
-  const futuros = eventos?.filter((e) => !isPast(e.data)).sort((a, b) => a.data.localeCompare(b.data));
-  const proximo = futuros?.[0];
+  const futuros = eventos?.filter((e) => !eventoRealizado(e));
+  const proximo = futuros?.filter((e) => e.data).sort((a, b) => a.data!.localeCompare(b.data!))[0];
   const ps = config?.processoSeletivo;
 
   const stats = [
     {
-      value: proximo ? formatDate(proximo.data, { day: "2-digit", month: "short" }) : eventos ? "—" : "…",
-      label: proximo ? `próximo evento: ${proximo.titulo}` : "próximo evento",
+      value: proximo ? formatDate(proximo.data!, { day: "2-digit", month: "short" }) : eventos ? "—" : "…",
+      label: proximo ? `próximo evento: ${proximo.titulo}` : "próximo evento: data a divulgar",
       href: "eventos.html",
     },
     { value: futuros ? String(futuros.length) : "…", label: "eventos na agenda", href: "eventos.html" },

@@ -19,6 +19,16 @@ export function isPast(iso: string) {
   return parseDate(iso) < today;
 }
 
+/** Evento já aconteceu? Pela data; sem data, pelo campo "realizado". */
+export function eventoRealizado(e: { data?: string; realizado?: boolean }) {
+  return e.data ? isPast(e.data) : !!e.realizado;
+}
+
+/** Chave de ordenação: eventos sem data vão para o fim da lista. */
+export function chaveData(e: { data?: string }) {
+  return e.data ?? "9999-12-31";
+}
+
 /** Remove acentos e caixa para buscas. */
 export function normalize(s: string) {
   return s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
