@@ -4,7 +4,6 @@ import { eventoRealizado } from "../../lib/utils";
 import { Button } from "../ui/Button";
 import { Container } from "../ui/Container";
 import { ArchitectureCanvas } from "./ArchitectureCanvas";
-import logoUrl from "../../assets/logo-laes-192.png";
 
 /**
  * Hero enxuto: uma mensagem, uma ação principal ("Conhecer a Liga", a ação que a
@@ -34,10 +33,6 @@ export function Hero() {
 
       <Container className="relative pt-[270px] pb-14 sm:pb-20 lg:pt-28 lg:pb-24">
         <div className="min-w-0 lg:max-w-[46%]">
-          <p className="mb-7 inline-flex items-center gap-2.5 rounded-full border border-line bg-surface py-1 pl-1 pr-3.5 text-xs text-muted backdrop-blur">
-            <img src={logoUrl} alt="" width={24} height={24} className="size-6 rounded-full" />
-            Liga Acadêmica · UniCatólica, Palmas (TO)
-          </p>
 
           <h1 id="hero-title" className="text-[clamp(2.1rem,7.5vw,3.6rem)] font-semibold leading-[1.04] tracking-[-0.035em] text-fg">
             Engenharia de software se aprende construindo.
