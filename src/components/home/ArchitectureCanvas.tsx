@@ -8,7 +8,7 @@ import { useEffect, useRef } from "react";
    3. Logo: os pontos continuam correndo, agora pelas trilhas da logo.
    4. Volta para o fluxo.
    - Canvas 2D, sem bibliotecas. Pausa fora da tela e com a aba oculta.
-   - Mouse ou foco sobre o diagrama seguram o fluxo, para dar tempo de clicar.
+   - Mouse ou foco sobre uma caixa seguram o fluxo, para dar tempo de clicar.
    - "Reduzir movimento": desenha só o fluxo, parado.
    ========================================================= */
 
@@ -69,7 +69,7 @@ const LOGO_PADS: [number, number][] = [[387, 505], [468, 605], [325, 645], [530,
 const LOGO_CX = 470, LOGO_CY = 500, LOGO_H = 680;
 
 // linha do tempo (ms)
-const T_FLOW = 7000, T_IN = 2400, T_HOLD = 4500, T_OUT = 2400;
+const T_FLOW = 3000, T_IN = 1400, T_HOLD = 4500, T_OUT = 1400;
 const T_CYCLE = T_FLOW + T_IN + T_HOLD + T_OUT;
 const N = 40; // pontos por linha, para poder transformar uma forma na outra
 
@@ -421,7 +421,9 @@ export function ArchitectureCanvas({ className }: { className?: string }) {
     const mo = new MutationObserver(() => { colors = readColors(); if (reduce || !running) draw(performance.now()); });
     mo.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
 
-    const inBox = (x: number, y: number) => x > box.x - 20 && x < box.x + box.w + 20 && y > box.y - 20 && y < box.y + box.h + 20;
+    // segura o fluxo só com o mouse em cima de uma caixa (para dar tempo de clicar)
+    const inBox = (x: number, y: number) =>
+      NODES.some((n) => { const p = pts.get(n.id)!; return Math.abs(x - p.x) < nodeW / 2 + 8 && Math.abs(y - p.y) < nh / 2 + 8; });
     const host = canvas.parentElement!;
     let focused = false;
     const onMove = (e: PointerEvent) => {
