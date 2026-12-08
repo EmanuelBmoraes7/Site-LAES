@@ -59,7 +59,7 @@ Resultado: o título, o menu e os textos da Liga aparecem antes do JavaScript ca
 | `public/data/noticias.json` | Notícias |
 | `public/data/parceiros.json` | Parceiros |
 
-**No GitHub:** abra o arquivo → ícone de lápis → edite → **Commit changes**. O site publicado atualiza sozinho em cerca de 1 minuto (veja “Publicação no GitHub Pages”).
+**No GitHub:** abra o arquivo → ícone de lápis → edite → **Commit changes**. Depois, publique de novo na Netlify (veja “Publicação na Netlify”); a cópia do GitHub Pages atualiza sozinha.
 
 Texto entre colchetes, como `[conteúdo a confirmar pela LAES]`, aparece destacado em amarelo no site. É conteúdo provisório: troque pelo texto real. Registros com `"exemplo": true` aparecem com o selo "Exemplo"; apague essa linha nos registros reais.
 
@@ -122,41 +122,44 @@ Com a lista vazia (`[]`), a página mostra um convite para empresas. Para adicio
 
 ### Onde chegam as mensagens dos formulários
 
-No site oficial (GitHub Pages), o formulário de contato e a inscrição em evento abrem o aplicativo de e-mail do visitante **com a mensagem já pronta para `liga.engsoft@gmail.com`** (o endereço vem de `contato.email` em `config.json`). Basta o visitante clicar em enviar.
+No site oficial (Netlify), o formulário de contato e a inscrição em evento enviam pelo **Netlify Forms**, sem configurar nada:
 
-Para receber as mensagens sem depender do e-mail do visitante, crie um formulário grátis no [Formspree](https://formspree.io) com o e-mail da Liga e cole o endereço dele em `public/data/config.json` → `"formulario": { "endpoint": "https://formspree.io/f/..." }`. Com isso preenchido, o site envia direto pelo Formspree.
+- As mensagens aparecem no painel da Netlify → projeto `laes-unicatolica` → **Forms** (`contato` e `inscricao`).
+- Para receber cada mensagem por e-mail: **Forms → Form notifications → Add notification → Email notification**, com o e-mail da Liga.
+- Mensagens suspeitas vão para a aba **Spam** do mesmo painel.
 
-Na cópia da Netlify, os formulários também enviam pelo **Netlify Forms** (painel da Netlify → **Forms**). A função `submitForm` (`src/lib/forms.ts`) tenta, nesta ordem: Formspree → Netlify Forms → e-mail.
+Como funciona: `contato.html` e `eventos.html` têm um `<form netlify hidden>` que a Netlify detecta no deploy, e a função `submitForm` (`src/lib/forms.ts`) envia os campos com `fetch`. Ela tenta, nesta ordem: Formspree (se houver `formulario.endpoint` em `config.json`) → Netlify Forms → e-mail da Liga (na cópia do GitHub Pages, abre o e-mail do visitante com a mensagem pronta).
 
-## Publicação no GitHub Pages (endereço oficial)
+## Publicação na Netlify (endereço oficial)
 
-Endereço: **https://emanuelbmoraes7.github.io/Site-LAES/**
+Endereço: **https://laes-unicatolica.netlify.app/**
 
-O workflow `.github/workflows/github-pages.yml` roda a cada commit na `main`: monta o site (`npm run build`) e envia a pasta `dist` para a branch `gh-pages`, que o GitHub Pages publica. É grátis e não tem limite de publicações. Para acompanhar: aba **Actions** do repositório.
+1. Em [app.netlify.com](https://app.netlify.com): **Add new project → Import an existing project → GitHub** → escolha este repositório (assim cada commit publica sozinho).
+2. A configuração vem do `netlify.toml` (build `npm run build`, pasta `dist`). Clique em **Deploy**.
+3. Em **Forms**, deixe **form detection** ativado para os formulários funcionarem.
 
-Se o Pages estiver desligado: **Settings → Pages → Build and deployment → Source: Deploy from a branch → `gh-pages` / `(root)` → Save**.
+Sem ligar ao GitHub, dá para publicar arrastando a pasta `dist` (gerada por `npm run build`) em **app.netlify.com/drop** ou em **Deploys** do projeto.
 
-Também há uma cópia na Netlify (https://laes-site-oficial.netlify.app), configurada pelo `netlify.toml`.
+### Cópia no GitHub Pages
+
+O workflow `.github/workflows/github-pages.yml` também publica o site em https://emanuelbmoraes7.github.io/Site-LAES/ a cada commit na `main` (grátis e sem limite). Lá os formulários abrem o e-mail do visitante em vez de usar o Netlify Forms.
 
 ## Como ligar o domínio da LAES (ex.: `laes.com.br`)
 
 Quando a Liga registrar o domínio (no Registro.br, para `.com.br`):
 
-**1. No Registro.br** (painel do domínio → **DNS → Configurar zona DNS**), crie:
+**1. Na Netlify:** projeto `laes-unicatolica` → **Domain management → Add a domain** → digite `laes.com.br` → **Verify → Add domain**. Escolha **Configure external DNS** para manter o DNS no Registro.br.
+
+**2. No Registro.br** (painel do domínio → **DNS → Configurar zona DNS**):
 
 | Tipo | Nome | Valor |
 |---|---|---|
-| A | *(vazio / @)* | `185.199.108.153` |
-| A | *(vazio / @)* | `185.199.109.153` |
-| A | *(vazio / @)* | `185.199.110.153` |
-| A | *(vazio / @)* | `185.199.111.153` |
-| CNAME | `www` | `emanuelbmoraes7.github.io` |
+| A | *(vazio / @)* | `75.2.60.5` |
+| CNAME | `www` | `laes-unicatolica.netlify.app` |
 
-**2. No repositório:** crie o arquivo `public/CNAME` contendo só `laes.com.br` (assim ele vai junto em toda publicação) e faça o commit.
+**3.** Volte à Netlify → **Domain management → HTTPS → Verify DNS configuration**. Quando o DNS propagar (de minutos a algumas horas), o certificado HTTPS é emitido automaticamente. Para conferir: `nslookup laes.com.br` deve retornar `75.2.60.5`.
 
-**3. No GitHub:** **Settings → Pages → Custom domain** → digite `laes.com.br` → **Save**. Quando o DNS propagar (de minutos a algumas horas), marque **Enforce HTTPS**. Para conferir: `nslookup laes.com.br` deve retornar os endereços `185.199.x.153`.
-
-**4. Depois que o domínio funcionar**, troque `https://emanuelbmoraes7.github.io/Site-LAES/` por `https://laes.com.br/` nos 10 arquivos `.html` (tags `canonical`, `og:url` e `og:image`) e em `public/sitemap.xml` e `public/robots.txt`.
+**4. Depois que o domínio funcionar**, troque `https://laes-unicatolica.netlify.app/` por `https://laes.com.br/` nos 10 arquivos `.html` (tags `canonical`, `og:url` e `og:image`) e em `public/sitemap.xml` e `public/robots.txt`.
 
 ## Estrutura do código
 
@@ -241,7 +244,7 @@ LCP (tempo até o conteúdo principal aparecer) de cerca de 1,1 s e CLS (quanto 
 | Identidade da Liga (logotipo e cores) | Logo oficial no cabeçalho, rodapé, favicon e escudo 3D; paleta derivada do escudo |
 | Celular e computador | Layout responsivo, testado de 320 px a 1920 px no Chrome, Firefox e Safari (WebKit) |
 | Conteúdo atualizável separado do HTML (JSON + `fetch`) | `public/data/*.json`, lidos por `src/lib/data.ts` |
-| Formulário de contato que envia | `contato.html` + `src/lib/forms.ts` (e-mail da Liga; Formspree ou Netlify Forms quando configurados) |
+| Formulário de contato que envia | `contato.html` + Netlify Forms (`src/lib/forms.ts`) |
 | Filtro de eventos, busca de projetos, inscrição em evento, modo claro e escuro | `eventos.html`, `projetos.html`, janela de inscrição, botão de tema |
 | Caminhos relativos, título e descrição, favicon, imagens leves, Console limpo | `base: "./"` no Vite; cada `.html` com suas metas |
 | Conteúdo sem confirmação marcado `[conteúdo a confirmar pela LAES]` | Destacado em amarelo; exemplos com o selo "Exemplo" |

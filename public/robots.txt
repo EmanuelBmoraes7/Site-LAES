@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://emanuelbmoraes7.github.io/Site-LAES/sitemap.xml
+Sitemap: https://laes-unicatolica.netlify.app/sitemap.xml
