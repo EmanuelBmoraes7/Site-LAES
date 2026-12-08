@@ -1,0 +1,38 @@
+[
+  {
+    "id": "exemplo-site",
+    "exemplo": true,
+    "nome": "Site oficial da LAES",
+    "descricao": "O próprio site da Liga: HTML, CSS e JavaScript, com conteúdo atualizável por arquivos JSON.",
+    "status": "Em andamento",
+    "tags": ["HTML", "CSS", "JavaScript"],
+    "link": ""
+  },
+  {
+    "id": "exemplo-a",
+    "exemplo": true,
+    "nome": "Projeto de exemplo A",
+    "descricao": "Registro de exemplo. Troque pelo nome e pela descrição de um projeto real da Liga.",
+    "status": "Planejado",
+    "tags": ["Python", "API"],
+    "link": ""
+  },
+  {
+    "id": "exemplo-b",
+    "exemplo": true,
+    "nome": "Projeto de exemplo B",
+    "descricao": "Registro de exemplo de projeto concluído, com link para o repositório.",
+    "status": "Concluído",
+    "tags": ["Mobile", "Flutter"],
+    "link": ""
+  },
+  {
+    "id": "exemplo-c",
+    "exemplo": true,
+    "nome": "Projeto de exemplo C",
+    "descricao": "Registro de exemplo. A busca procura no nome, na descrição e nas tags.",
+    "status": "Em andamento",
+    "tags": ["Dados", "Dashboard"],
+    "link": ""
+  }
+]

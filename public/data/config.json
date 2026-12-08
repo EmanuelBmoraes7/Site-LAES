@@ -1,0 +1,91 @@
+{
+  "liga": {
+    "nome": "Liga Acadêmica de Engenharia de Software",
+    "sigla": "LAES",
+    "instituicao": "UniCatólica — Centro Universitário Católica do Tocantins",
+    "resumo": "[conteúdo a confirmar pela LAES] A LAES reúne estudantes que querem ir além da sala de aula: estudar juntos, construir software de verdade e trocar experiência com quem já está no mercado.",
+    "fundacao": "[ano a confirmar pela LAES]",
+    "historia": "[conteúdo a confirmar pela LAES] Uma frase curta sobre como a Liga começou.",
+    "orientador": "[professor(a) orientador(a) a confirmar pela LAES]",
+    "missao": "[conteúdo a confirmar pela LAES]",
+    "visao": "[conteúdo a confirmar pela LAES]",
+    "valores": [
+      "[valor a confirmar pela LAES]",
+      "[valor a confirmar pela LAES]",
+      "[valor a confirmar pela LAES]"
+    ],
+    "linhaDoTempo": [
+      {
+        "ano": "[ano a confirmar]",
+        "titulo": "Fundação da Liga",
+        "texto": "[conteúdo a confirmar pela LAES]"
+      },
+      {
+        "ano": "[ano a confirmar]",
+        "titulo": "Primeiro evento aberto",
+        "texto": "[conteúdo a confirmar pela LAES]"
+      },
+      {
+        "ano": "[ano a confirmar]",
+        "titulo": "Lançamento do site oficial",
+        "texto": "[conteúdo a confirmar pela LAES]"
+      }
+    ]
+  },
+  "contato": {
+    "email": "",
+    "instagram": "",
+    "linkedin": "",
+    "github": "",
+    "endereco": "UniCatólica — Palmas, Tocantins"
+  },
+  "formulario": {
+    "endpoint": "",
+    "observacao": "Cole aqui a URL do Formspree (ex.: https://formspree.io/f/abcdwxyz). Vazio = o site abre o e-mail do visitante, se o e-mail da Liga estiver preenchido."
+  },
+  "processoSeletivo": {
+    "aberto": false,
+    "periodo": "[período a confirmar pela LAES]",
+    "linkInscricao": "",
+    "requisitos": [
+      "[requisito a confirmar pela LAES]",
+      "[requisito a confirmar pela LAES]"
+    ],
+    "etapas": [
+      {
+        "titulo": "Inscrição",
+        "texto": "[conteúdo a confirmar pela LAES]"
+      },
+      {
+        "titulo": "Avaliação",
+        "texto": "[conteúdo a confirmar pela LAES]"
+      },
+      {
+        "titulo": "Entrevista",
+        "texto": "[conteúdo a confirmar pela LAES]"
+      },
+      {
+        "titulo": "Resultado e integração",
+        "texto": "[conteúdo a confirmar pela LAES]"
+      }
+    ],
+    "faq": [
+      {
+        "pergunta": "Preciso já saber programar para entrar?",
+        "resposta": "[resposta a confirmar pela LAES]"
+      },
+      {
+        "pergunta": "Alunos de outros cursos podem participar?",
+        "resposta": "[resposta a confirmar pela LAES]"
+      },
+      {
+        "pergunta": "Quanto tempo por semana a Liga exige?",
+        "resposta": "[resposta a confirmar pela LAES]"
+      },
+      {
+        "pergunta": "A participação conta como horas complementares?",
+        "resposta": "[resposta a confirmar pela LAES]"
+      }
+    ]
+  }
+}

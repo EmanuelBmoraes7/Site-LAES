@@ -1,0 +1,29 @@
+[
+  {
+    "id": "exemplo-site-no-ar",
+    "exemplo": true,
+    "titulo": "Notícia de exemplo: site da Liga no ar",
+    "data": "2026-12-07",
+    "categoria": "Liga",
+    "resumo": "Registro de exemplo. A Liga publica notícias editando data/noticias.json — título, data, resumo e, se quiser, um link.",
+    "link": ""
+  },
+  {
+    "id": "exemplo-processo",
+    "exemplo": true,
+    "titulo": "Notícia de exemplo: novidades sobre o processo seletivo",
+    "data": "2026-11-25",
+    "categoria": "Processo seletivo",
+    "resumo": "Registro de exemplo. Substitua pelos comunicados reais da Liga.",
+    "link": ""
+  },
+  {
+    "id": "exemplo-evento",
+    "exemplo": true,
+    "titulo": "Notícia de exemplo: como foi o último encontro",
+    "data": "2026-11-21",
+    "categoria": "Eventos",
+    "resumo": "Registro de exemplo de cobertura de evento.",
+    "link": ""
+  }
+]
