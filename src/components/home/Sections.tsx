@@ -1,8 +1,8 @@
-import { useMemo, useRef, useState, type KeyboardEvent } from "react";
+import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import {
-  ArrowUpRight, BookOpen, Building2, CalendarDays, CheckCircle2, ChevronDown, Clock, Code2, Flag,
-  GitBranch, Hammer, MapPin, Megaphone, Mic, Users,
+  ArrowUpRight, BookOpen, Building2, CalendarDays, CheckCircle2, Clock, Code2, Flag,
+  GitBranch, Hammer, MapPin, Megaphone, Mic, Users, X,
 } from "lucide-react";
 import type { Config, Diretoria, Evento, Noticia, Projeto } from "../../data/types";
 import { useJSON } from "../../lib/data";
@@ -63,7 +63,6 @@ const MOTIVOS = [
 ];
 
 export function WhyJoin() {
-  // um card aberto por vez, para a grade não crescer demais
   const [open, setOpen] = useState<number | null>(null);
   return (
     <section aria-labelledby="porque-titulo" className={sec}>
@@ -72,60 +71,75 @@ export function WhyJoin() {
           Clique em um card para saber mais.
         </SectionHeading>
         <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {MOTIVOS.map((m, i) => {
-            const isOpen = open === i;
-            const panelId = `motivo-${i}`;
-            return (
-              <Reveal as="li" key={m.title} delay={i * 0.05}>
-                <GlassCard className={cn("group relative h-full transition-colors", isOpen && "border-accent/50")}>
-                  <div className="p-6 pb-4">
-                    <span className="flex items-start justify-between gap-3">
-                      <span className="grid size-10 place-items-center rounded-xl border border-line bg-accent-soft text-accent"><m.icon className="size-5" aria-hidden /></span>
-                      <ChevronDown className={cn("mt-2 size-5 text-faint transition-transform duration-200 group-hover:text-accent", isOpen && "rotate-180 text-accent")} aria-hidden />
-                    </span>
-                    <h3 className="mt-5 text-lg font-semibold text-fg">
-                      {/* o botão cobre o card inteiro (after:inset-0): clicar em qualquer ponto abre */}
-                      <button
-                        type="button"
-                        aria-expanded={isOpen}
-                        aria-controls={panelId}
-                        onClick={() => setOpen(isOpen ? null : i)}
-                        className="text-left outline-none after:absolute after:inset-0 after:rounded-2xl focus-visible:after:ring-2 focus-visible:after:ring-accent"
-                      >
-                        {m.title}
-                      </button>
-                    </h3>
-                    <p className="mt-2 leading-relaxed text-muted">{m.text}</p>
-                    <span aria-hidden className="mt-3 inline-block text-sm font-medium text-accent">{isOpen ? "Mostrar menos" : "Saiba mais"}</span>
-                  </div>
-                  <AnimatePresence initial={false}>
-                    {isOpen && (
-                      <motion.div
-                        id={panelId}
-                        key="painel"
-                        initial={{ height: 0, opacity: 0 }}
-                        animate={{ height: "auto", opacity: 1 }}
-                        exit={{ height: 0, opacity: 0 }}
-                        transition={{ duration: 0.22, ease: "easeOut" }}
-                        className="overflow-hidden"
-                      >
-                        <div className="mx-6 mb-6 border-t border-line pt-4">
-                          <p className="leading-relaxed text-fg/90">{m.more}</p>
-                          <a href={m.href} className="relative z-10 mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-accent hover:underline">
-                            {m.cta}
-                            <ArrowUpRight className="size-4" aria-hidden />
-                          </a>
-                        </div>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
-                </GlassCard>
-              </Reveal>
-            );
-          })}
+          {MOTIVOS.map((m, i) => (
+            <Reveal as="li" key={m.title} delay={i * 0.05}>
+              <GlassCard className="group relative h-full p-6 transition-colors hover:border-line-strong">
+                <span className="grid size-10 place-items-center rounded-xl border border-line bg-accent-soft text-accent"><m.icon className="size-5" aria-hidden /></span>
+                <h3 className="mt-5 text-lg font-semibold text-fg">
+                  {/* o botão cobre o card inteiro (after:inset-0): clicar em qualquer ponto abre a janela */}
+                  <button
+                    type="button"
+                    aria-haspopup="dialog"
+                    onClick={() => setOpen(i)}
+                    className="text-left outline-none after:absolute after:inset-0 after:rounded-2xl focus-visible:after:ring-2 focus-visible:after:ring-accent"
+                  >
+                    {m.title}
+                  </button>
+                </h3>
+                <p className="mt-2 leading-relaxed text-muted">{m.text}</p>
+                <span aria-hidden className="mt-3 inline-flex items-center gap-1 text-sm font-medium text-accent">
+                  Saiba mais
+                  <ArrowUpRight className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                </span>
+              </GlassCard>
+            </Reveal>
+          ))}
         </ul>
       </Container>
+      <MotivoDialog motivo={open === null ? null : MOTIVOS[open]} onClose={() => setOpen(null)} />
     </section>
+  );
+}
+
+/** Janela "Saiba mais" (<dialog> nativo: foco preso, Esc ou clique fora fecham). */
+function MotivoDialog({ motivo, onClose }: { motivo: (typeof MOTIVOS)[number] | null; onClose: () => void }) {
+  const ref = useRef<HTMLDialogElement>(null);
+  useEffect(() => {
+    const d = ref.current!;
+    if (motivo && !d.open) d.showModal();
+    if (!motivo && d.open) d.close();
+  }, [motivo]);
+  return (
+    <dialog
+      ref={ref}
+      onClose={onClose}
+      onClick={(e) => e.target === ref.current && ref.current.close()}
+      aria-labelledby="motivo-titulo"
+      className="m-auto w-[min(100%-2rem,520px)] rounded-3xl border border-line-strong bg-bg-elevated p-0 text-fg backdrop:bg-[#07051a]/70 backdrop:backdrop-blur-sm"
+    >
+      {motivo && (
+        <div className="p-6 sm:p-7">
+          <div className="flex items-start justify-between gap-4">
+            <span className="grid size-11 place-items-center rounded-xl border border-line bg-accent-soft text-accent"><motivo.icon className="size-5" aria-hidden /></span>
+            <button type="button" onClick={() => ref.current?.close()} aria-label="Fechar" className="grid size-9 shrink-0 place-items-center rounded-lg border border-line text-muted hover:text-fg">
+              <X className="size-4" aria-hidden />
+            </button>
+          </div>
+          <h2 id="motivo-titulo" className="mt-5 text-2xl font-semibold">{motivo.title}</h2>
+          <p className="mt-2 leading-relaxed text-muted">{motivo.text}</p>
+          <p className="mt-4 leading-relaxed text-fg/90">{motivo.more}</p>
+          <div className="mt-6 flex flex-wrap gap-2">
+            <a href={motivo.href} className="inline-flex h-11 items-center gap-1.5 rounded-lg bg-accent px-5 font-medium text-on-accent transition hover:brightness-110">
+              {motivo.cta}
+              <ArrowUpRight className="size-4" aria-hidden />
+            </a>
+            <button type="button" onClick={() => ref.current?.close()} className="inline-flex h-11 items-center rounded-lg border border-line px-5 font-medium text-muted hover:text-fg">
+              Fechar
+            </button>
+          </div>
+        </div>
+      )}
+    </dialog>
   );
 }
 
