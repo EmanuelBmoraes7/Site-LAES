@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://laes-site-oficial.netlify.app/sitemap.xml
