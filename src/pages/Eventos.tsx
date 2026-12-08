@@ -21,6 +21,11 @@ export default function Eventos() {
   const qParam = useQueryParam("q");
   // vindo da busca/agenda da página inicial: preenche e mostra todos os períodos
   useEffect(() => { if (qParam) { setQ(qParam); setPeriodo("todos"); } }, [qParam]);
+  // links como eventos.html?periodo=realizados (cards da página inicial)
+  const periodoParam = useQueryParam("periodo");
+  useEffect(() => {
+    if (periodoParam === "proximos" || periodoParam === "realizados" || periodoParam === "todos") setPeriodo(periodoParam);
+  }, [periodoParam]);
   const [insc, setInsc] = useState<Evento | null>(null);
 
   const tipos = useMemo(() => [...new Set((data ?? []).map((e) => e.tipo))].sort(), [data]);

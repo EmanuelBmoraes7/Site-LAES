@@ -1,7 +1,7 @@
 import { useMemo, useRef, useState, type KeyboardEvent } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import {
-  BookOpen, Building2, CalendarDays, CheckCircle2, Clock, Code2, Flag,
+  ArrowUpRight, BookOpen, Building2, CalendarDays, CheckCircle2, Clock, Code2, Flag,
   GitBranch, Hammer, MapPin, Megaphone, Mic, Users,
 } from "lucide-react";
 import type { Config, Diretoria, Evento, Noticia, Projeto } from "../../data/types";
@@ -88,9 +88,9 @@ export function AboutLiga() {
 
 /* ---------- Frentes (cards com borda em gradiente e temas no hover) ---------- */
 const FRENTES = [
-  { icon: BookOpen, sigla: "ensino", title: "Ensino", text: "Workshops, oficinas e palestras de capacitação prática e teórica em Engenharia de Software.", tags: ["Workshops", "Oficinas", "Palestras"] },
-  { icon: Code2, sigla: "pesquisa", title: "Pesquisa", text: "Fomento à produção científica e tecnológica, com soluções para problemas reais.", tags: ["Produção científica", "Inovação"] },
-  { icon: Megaphone, sigla: "extensão", title: "Extensão", text: "Eventos como DEMODAY, The Wave Tour, FOF, Figma Party e Hackarun, que aproximam a Liga do mercado e da comunidade.", tags: ["Eventos", "Mercado", "Comunidade"] },
+  { icon: BookOpen, sigla: "ensino", title: "Ensino", text: "Workshops, oficinas e palestras de capacitação prática e teórica em Engenharia de Software.", tags: ["Workshops", "Oficinas", "Palestras"], href: "eventos.html?q=Workshops", cta: "Ver workshops e inscrever-se" },
+  { icon: Code2, sigla: "pesquisa", title: "Pesquisa", text: "Fomento à produção científica e tecnológica, com soluções para problemas reais.", tags: ["Produção científica", "Inovação"], href: "projetos.html", cta: "Ver projetos da Liga" },
+  { icon: Megaphone, sigla: "extensão", title: "Extensão", text: "Eventos como DEMODAY, The Wave Tour, FOF, Figma Party e Hackarun, que aproximam a Liga do mercado e da comunidade.", tags: ["Eventos", "Mercado", "Comunidade"], href: "eventos.html?periodo=realizados", cta: "Ver eventos realizados" },
 ];
 
 export function Frentes() {
@@ -103,7 +103,7 @@ export function Frentes() {
         <ul className="grid gap-4 md:grid-cols-3">
           {FRENTES.map((f, i) => (
             <Reveal as="li" key={f.title} delay={i * 0.06}>
-              <GlassCard glowBorder className="group flex h-full flex-col p-6">
+              <GlassCard as="a" href={f.href} glowBorder className="group flex h-full flex-col p-6 outline-none transition-transform hover:-translate-y-0.5 focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg">
                 <div className="flex items-center justify-between">
                   <span className="font-mono text-sm text-accent">{f.sigla}</span>
                   <f.icon className="size-5 text-faint transition-colors group-hover:text-accent" aria-hidden />
@@ -113,6 +113,10 @@ export function Frentes() {
                 <ul className="mt-6 flex flex-wrap gap-1.5" aria-label="Temas">
                   {f.tags.map((t) => <li key={t} className="rounded-md border border-line bg-bg/50 px-2 py-0.5 font-mono text-xs text-muted transition-colors group-hover:border-line-strong group-hover:text-fg">{t}</li>)}
                 </ul>
+                <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-accent">
+                  {f.cta}
+                  <ArrowUpRight className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden />
+                </span>
               </GlassCard>
             </Reveal>
           ))}

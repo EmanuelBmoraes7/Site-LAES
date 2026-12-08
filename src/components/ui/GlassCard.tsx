@@ -3,7 +3,8 @@ import { cn } from "../../lib/utils";
 
 type Props = HTMLAttributes<HTMLDivElement> & {
   children: ReactNode;
-  as?: "div" | "article" | "li";
+  as?: "div" | "article" | "li" | "a";
+  href?: string;
   /** borda em gradiente no hover */
   glowBorder?: boolean;
 };
