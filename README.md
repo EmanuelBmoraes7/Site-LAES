@@ -132,6 +132,13 @@ Como funciona: `contato.html` e `eventos.html` têm um `<form netlify hidden>` q
 
 Alternativas, se a Liga sair da Netlify: colar um endpoint do [Formspree](https://formspree.io) em `public/data/config.json` → `"formulario": { "endpoint": "..." }` (tem prioridade), ou preencher `contato.email` para o site abrir o e-mail do visitante com a mensagem pronta.
 
+## Cópia no GitHub Pages
+
+Além da Netlify (endereço oficial), o site também é publicado em **https://emanuelbmoraes7.github.io/Site-LAES/**.
+O workflow `.github/workflows/github-pages.yml` roda a cada commit na `main`: monta o site (`npm run build`) e envia a pasta `dist` para a branch `gh-pages`, que o GitHub Pages publica. É grátis e não tem limite de publicações.
+
+No GitHub Pages os formulários não usam o Netlify Forms: o botão de enviar abre o e-mail do visitante já com a mensagem para liga.engsoft@gmail.com.
+
 ## Publicação na Netlify
 
 1. Suba este projeto para um repositório **público** no GitHub.
