@@ -236,42 +236,59 @@ export function Jornada() {
     <section aria-labelledby="jornada-titulo" className={sec}>
       <Container>
         <SectionHeading id="jornada-titulo" kicker="Processo seletivo" title="Do interesse à primeira entrega" action={<Button href="processo-seletivo.html" variant="secondary" size="sm">Ver detalhes</Button>}>
-          Escolha uma etapa para ver como funciona. As datas e regras vêm da diretoria da Liga.
+          Clique em uma etapa da linha do tempo para ver como funciona.
         </SectionHeading>
         {error ? <LoadError message={error} /> : !ps ? <Loading count={1} h="h-72" /> : (
-          <div className="grid gap-6 lg:grid-cols-[280px_minmax(0,1fr)]">
-            <div role="tablist" aria-label="Etapas" aria-orientation="vertical" className="-mx-5 flex gap-2 overflow-x-auto px-5 pb-1 scrollbar-none sm:mx-0 sm:px-0 lg:flex-col lg:overflow-visible">
-              {ps.etapas.map((e, i) => {
-                const sel = i === step;
-                return (
-                  <button
-                    key={e.titulo}
-                    ref={(el) => { tabs.current[i] = el; }}
-                    role="tab"
-                    id={`etapa-tab-${i}`}
-                    aria-selected={sel}
-                    aria-controls="etapa-panel"
-                    tabIndex={sel ? 0 : -1}
-                    onClick={() => setStep(i)}
-                    onKeyDown={(ev) => onKey(ev, i, ps.etapas.length)}
-                    className={cn("relative flex shrink-0 items-center gap-3 rounded-xl border px-4 py-3 text-left transition-colors lg:w-full", sel ? "border-line-strong text-fg" : "border-transparent text-muted hover:text-fg")}
-                  >
-                    {sel && <motion.span layoutId="etapa-pill" className="glass absolute inset-0 -z-10 rounded-xl" transition={{ type: "spring", bounce: 0.15, duration: 0.45 }} />}
-                    <span className={cn("grid size-8 shrink-0 place-items-center rounded-lg font-mono text-sm", sel ? "bg-accent text-on-accent" : "bg-surface-strong")}>{i + 1}</span>
-                    <span className="whitespace-nowrap text-sm">{e.titulo}</span>
-                  </button>
-                );
-              })}
+          <div>
+            {/* linha do tempo: a linha se preenche até a etapa escolhida */}
+            <div className="relative">
+              <div aria-hidden className="absolute left-[12.5%] right-[12.5%] top-5 h-0.5 rounded-full bg-surface-strong sm:top-6">
+                <motion.div
+                  className="h-full rounded-full bg-gradient-to-r from-accent to-accent-2"
+                  initial={false}
+                  animate={{ width: `${(step / (ps.etapas.length - 1)) * 100}%` }}
+                  transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+                />
+              </div>
+              <ol role="tablist" aria-label="Etapas do processo seletivo" aria-orientation="horizontal" className="relative grid" style={{ gridTemplateColumns: `repeat(${ps.etapas.length}, minmax(0, 1fr))` }}>
+                {ps.etapas.map((e, i) => {
+                  const sel = i === step, done = i < step;
+                  return (
+                    <li key={e.titulo} role="presentation" className="flex justify-center">
+                      <button
+                        ref={(el) => { tabs.current[i] = el; }}
+                        role="tab"
+                        id={`etapa-tab-${i}`}
+                        aria-selected={sel}
+                        aria-controls="etapa-panel"
+                        tabIndex={sel ? 0 : -1}
+                        onClick={() => setStep(i)}
+                        onKeyDown={(ev) => onKey(ev, i, ps.etapas.length)}
+                        className="group flex flex-col items-center gap-2.5 rounded-xl px-1 pb-1 text-center outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                      >
+                        <span
+                          className={cn(
+                            "relative grid size-10 place-items-center rounded-full border-2 font-mono text-sm transition-colors duration-300 sm:size-12 sm:text-base",
+                            sel ? "border-accent bg-accent text-on-accent shadow-[0_0_0_6px_var(--accent-soft)]"
+                              : done ? "border-accent bg-bg text-accent"
+                              : "border-line-strong bg-bg text-muted group-hover:border-accent group-hover:text-fg"
+                          )}
+                        >
+                          {done ? <CheckCircle2 className="size-5" aria-hidden /> : i + 1}
+                        </span>
+                        <span className={cn("text-xs font-medium sm:text-sm", sel ? "text-fg" : "text-muted group-hover:text-fg")}>{e.titulo}</span>
+                      </button>
+                    </li>
+                  );
+                })}
+              </ol>
             </div>
-            <div id="etapa-panel" role="tabpanel" aria-labelledby={`etapa-tab-${step}`} className="glass min-h-[280px] rounded-2xl p-6 sm:p-8">
+            <div id="etapa-panel" role="tabpanel" aria-labelledby={`etapa-tab-${step}`} className="glass mt-8 min-h-[240px] rounded-2xl p-6 sm:p-8">
               <AnimatePresence mode="wait">
                 <motion.div key={step} initial={{ opacity: 0, x: 12 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -8 }} transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}>
-                  <p className="font-mono text-sm text-accent">etapa {step + 1} de {ps.etapas.length}</p>
+                  <p className="text-sm text-accent">Etapa {step + 1} de {ps.etapas.length}</p>
                   <h3 className="mt-2 text-2xl font-semibold text-fg">{ps.etapas[step].titulo}</h3>
-                  <div className="mt-4 h-1 overflow-hidden rounded-full bg-surface-strong" aria-hidden>
-                    <motion.div className="h-full rounded-full bg-gradient-to-r from-accent to-accent-2" animate={{ width: `${((step + 1) / ps.etapas.length) * 100}%` }} transition={{ duration: 0.5 }} />
-                  </div>
-                  <p className="mt-6 text-lg leading-relaxed text-muted"><Txt value={ps.etapas[step].texto} /></p>
+                  <p className="mt-4 text-lg leading-relaxed text-muted"><Txt value={ps.etapas[step].texto} /></p>
                   {step === 0 && (
                     <ul className="mt-6 space-y-2">
                       {ps.requisitos.map((r, i) => <li key={i} className="flex gap-2.5 text-muted"><CheckCircle2 className="mt-0.5 size-5 shrink-0 text-accent" aria-hidden /><span><Txt value={r} /></span></li>)}
