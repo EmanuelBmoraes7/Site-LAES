@@ -9,23 +9,23 @@ import { useEffect, useRef } from "react";
    - "Reduzir movimento": desenha o diagrama parado.
    ========================================================= */
 
-type Node = { id: string; label: string; x: number; y: number; kind: "client" | "edge" | "service" | "data" };
+type Node = { id: string; label: string; x: number; y: number; kind: "client" | "edge" | "service" | "data"; href: string; desc: string };
 type Edge = { from: string; to: string };
 type Packet = { edge: number; t: number; speed: number; back: boolean };
 
 // A Liga como uma arquitetura: pessoas entram, a LAES conecta, e saem portfólio, comunidade e carreira.
 const NODES: Node[] = [
-  { id: "est", label: "estudantes", x: 0, y: 0.16, kind: "client" },
-  { id: "prof", label: "professores", x: 0, y: 0.5, kind: "client" },
-  { id: "emp", label: "empresas", x: 0, y: 0.84, kind: "client" },
-  { id: "laes", label: "laes.core", x: 0.333, y: 0.5, kind: "edge" },
-  { id: "estudos", label: "estudos", x: 0.666, y: 0.12, kind: "service" },
-  { id: "projetos", label: "projetos", x: 0.666, y: 0.38, kind: "service" },
-  { id: "eventos", label: "eventos", x: 0.666, y: 0.64, kind: "service" },
-  { id: "hack", label: "workshops", x: 0.666, y: 0.9, kind: "service" },
-  { id: "port", label: "portfólio", x: 1, y: 0.22, kind: "data" },
-  { id: "com", label: "comunidade", x: 1, y: 0.54, kind: "data" },
-  { id: "car", label: "carreira", x: 1, y: 0.86, kind: "data" },
+  { id: "est", label: "estudantes", x: 0, y: 0.16, kind: "client", href: "processo-seletivo.html", desc: "Estudantes: como entrar na Liga" },
+  { id: "prof", label: "professores", x: 0, y: 0.5, kind: "client", href: "diretoria.html", desc: "Professores: diretoria e tutoria da Liga" },
+  { id: "emp", label: "empresas", x: 0, y: 0.84, kind: "client", href: "parceiros.html", desc: "Empresas: parceiros e apoiadores" },
+  { id: "laes", label: "laes.core", x: 0.333, y: 0.5, kind: "edge", href: "sobre.html", desc: "LAES: sobre a Liga" },
+  { id: "estudos", label: "estudos", x: 0.666, y: 0.12, kind: "service", href: "eventos.html?q=Workshops", desc: "Estudos: workshops, oficinas e palestras" },
+  { id: "projetos", label: "projetos", x: 0.666, y: 0.38, kind: "service", href: "projetos.html", desc: "Projetos da Liga" },
+  { id: "eventos", label: "eventos", x: 0.666, y: 0.64, kind: "service", href: "eventos.html?periodo=todos", desc: "Eventos e agenda" },
+  { id: "hack", label: "workshops", x: 0.666, y: 0.9, kind: "service", href: "eventos.html?q=Workshops", desc: "Workshops: inscrição" },
+  { id: "port", label: "portfólio", x: 1, y: 0.22, kind: "data", href: "projetos.html", desc: "Portfólio: projetos concluídos" },
+  { id: "com", label: "comunidade", x: 1, y: 0.54, kind: "data", href: "noticias.html", desc: "Comunidade: notícias da Liga" },
+  { id: "car", label: "carreira", x: 1, y: 0.86, kind: "data", href: "processo-seletivo.html", desc: "Carreira: processo seletivo" },
 ];
 
 const EDGES: Edge[] = [
@@ -52,6 +52,8 @@ function readColors() {
 
 export function ArchitectureCanvas({ className }: { className?: string }) {
   const ref = useRef<HTMLCanvasElement>(null);
+  // um link de verdade sobre cada nó: clique, teclado (Tab) e leitor de tela
+  const links = useRef<(HTMLAnchorElement | null)[]>([]);
 
   useEffect(() => {
     const canvas = ref.current;
@@ -84,9 +86,13 @@ export function ArchitectureCanvas({ className }: { className?: string }) {
       // a largura do nó acompanha a área: 4 colunas sempre cabem sem se sobrepor
       nodeW = Math.min(wide ? 116 : 104, box.w * 0.21);
       pts.clear();
-      for (const n of NODES) {
-        pts.set(n.id, { x: box.x + n.x * (box.w - nodeW) + nodeW / 2, y: box.y + n.y * box.h });
-      }
+      const nh = wide ? 30 : 24;
+      NODES.forEach((n, i) => {
+        const p = { x: box.x + n.x * (box.w - nodeW) + nodeW / 2, y: box.y + n.y * box.h };
+        pts.set(n.id, p);
+        const a = links.current[i];
+        if (a) Object.assign(a.style, { left: `${p.x - nodeW / 2}px`, top: `${p.y - nh / 2}px`, width: `${nodeW}px`, height: `${nh}px` });
+      });
     }
 
     function curve(a: { x: number; y: number }, b: { x: number; y: number }) {
@@ -232,6 +238,9 @@ export function ArchitectureCanvas({ className }: { className?: string }) {
     const onLeave = () => { pointer.x = pointer.y = -9999; if (reduce) draw(0); };
     host.addEventListener("pointermove", onMove);
     host.addEventListener("pointerleave", onLeave);
+    // foco pelo teclado acende o nó como o hover
+    const onFocus = (i: number) => () => { const p = pts.get(NODES[i].id)!; pointer.x = p.x; pointer.y = p.y; draw(performance.now()); };
+    const focusers = links.current.map((a, i) => { const f = onFocus(i); a?.addEventListener("focus", f); a?.addEventListener("blur", onLeave); return f; });
 
     // a fonte mono pode chegar depois do primeiro desenho
     document.fonts?.ready.then(() => draw(performance.now()));
@@ -247,8 +256,26 @@ export function ArchitectureCanvas({ className }: { className?: string }) {
       document.removeEventListener("visibilitychange", onVis);
       host.removeEventListener("pointermove", onMove);
       host.removeEventListener("pointerleave", onLeave);
+      links.current.forEach((a, i) => { a?.removeEventListener("focus", focusers[i]); a?.removeEventListener("blur", onLeave); });
     };
   }, []);
 
-  return <canvas ref={ref} className={className} aria-hidden />;
+  return (
+    <>
+      <canvas ref={ref} className={className} aria-hidden />
+      <nav aria-label="Mapa da Liga" className="pointer-events-none absolute inset-0 z-10">
+        {NODES.map((n, i) => (
+          <a
+            key={n.id}
+            ref={(el) => { links.current[i] = el; }}
+            href={n.href}
+            aria-label={n.desc}
+            title={n.desc}
+            className="pointer-events-auto absolute rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-accent"
+            style={{ left: -9999, top: 0 }}
+          />
+        ))}
+      </nav>
+    </>
+  );
 }
