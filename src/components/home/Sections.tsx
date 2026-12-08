@@ -1,7 +1,7 @@
 import { useMemo, useRef, useState, type KeyboardEvent } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import {
-  ArrowUpRight, BookOpen, Building2, CalendarDays, CheckCircle2, Clock, Code2, Flag,
+  ArrowUpRight, BookOpen, Building2, CalendarDays, CheckCircle2, ChevronDown, Clock, Code2, Flag,
   GitBranch, Hammer, MapPin, Megaphone, Mic, Users,
 } from "lucide-react";
 import type { Config, Diretoria, Evento, Noticia, Projeto } from "../../data/types";
@@ -24,29 +24,105 @@ const sec = "py-16 sm:py-24";
 
 /* ---------- Por que participar ---------- */
 const MOTIVOS = [
-  { icon: Hammer, title: "Aprenda construindo", text: "Projetos em equipe com repositório, revisão de código e entrega, do jeito que se trabalha numa empresa." },
-  { icon: GitBranch, title: "Portfólio de verdade", text: "Saia com repositórios e projetos para mostrar em entrevistas, não só com certificados." },
-  { icon: Users, title: "Gente que gosta do mesmo que você", text: "Estude com colegas de vários períodos e aprenda com quem já passou pelas mesmas dúvidas." },
-  { icon: Mic, title: "Workshops, oficinas e palestras", text: "Capacitação prática e teórica em Engenharia de Software ao longo do semestre." },
-  { icon: Building2, title: "Perto do mercado", text: "A Liga aproxima estudantes de empresas e profissionais da área por meio de eventos e desafios." },
-  { icon: Flag, title: "Liderança na prática", text: "Coordenar um projeto ou um evento ensina o que a sala de aula não ensina." },
+  {
+    icon: Hammer, title: "Aprenda construindo",
+    text: "Projetos em equipe com repositório, revisão de código e entrega, do jeito que se trabalha numa empresa.",
+    more: "Na Liga, o que se estuda vira projeto: o grupo planeja, divide as tarefas, versiona o código e entrega, como um time de desenvolvimento. DEMODAY, The Wave Tour, FOF, Figma Party e Hackarun já saíram assim.",
+    href: "projetos.html", cta: "Ver projetos",
+  },
+  {
+    icon: GitBranch, title: "Portfólio de verdade",
+    text: "Saia com repositórios e projetos para mostrar em entrevistas, não só com certificados.",
+    more: "Cada projeto e evento em que você trabalha vira algo concreto para mostrar: o que foi feito, qual foi o seu papel e o resultado. É exatamente o que se pergunta numa entrevista de estágio.",
+    href: "projetos.html", cta: "Ver o que a Liga já fez",
+  },
+  {
+    icon: Users, title: "Gente que gosta do mesmo que você",
+    text: "Estude com colegas de vários períodos e aprenda com quem já passou pelas mesmas dúvidas.",
+    more: "A Liga reúne estudantes de Engenharia de Software a partir do 3º período, com acompanhamento de um professor tutor. Trabalho em equipe e compartilhamento de conhecimento estão entre os valores da Liga.",
+    href: "diretoria.html", cta: "Conhecer a diretoria",
+  },
+  {
+    icon: Mic, title: "Workshops, oficinas e palestras",
+    text: "Capacitação prática e teórica em Engenharia de Software ao longo do semestre.",
+    more: "São ações periódicas, ao longo de todo o semestre. As datas de cada encontro saem no Instagram @laes.eng, e a inscrição é feita aqui pelo site.",
+    href: "eventos.html?q=Workshops", cta: "Inscrever-se",
+  },
+  {
+    icon: Building2, title: "Perto do mercado",
+    text: "A Liga aproxima estudantes de empresas e profissionais da área por meio de eventos e desafios.",
+    more: "Eventos como DEMODAY e Hackarun colocam os estudantes diante de desafios reais e de profissionais da área. A extensão é uma das três frentes da Liga, junto com o ensino e a pesquisa.",
+    href: "eventos.html?periodo=realizados", cta: "Ver eventos realizados",
+  },
+  {
+    icon: Flag, title: "Liderança na prática",
+    text: "Coordenar um projeto ou um evento ensina o que a sala de aula não ensina.",
+    more: "Os membros assumem funções de verdade: diretoria, organização de eventos, marketing, extensão, pesquisa e ensino. Liderança é um dos valores da Liga.",
+    href: "processo-seletivo.html", cta: "Como entrar na Liga",
+  },
 ];
 
 export function WhyJoin() {
+  // um card aberto por vez, para a grade não crescer demais
+  const [open, setOpen] = useState<number | null>(null);
   return (
     <section aria-labelledby="porque-titulo" className={sec}>
       <Container>
-        <SectionHeading id="porque-titulo" kicker="Por que participar" title="Engenharia de software na prática, desde já" />
+        <SectionHeading id="porque-titulo" kicker="Por que participar" title="Engenharia de software na prática, desde já">
+          Clique em um card para saber mais.
+        </SectionHeading>
         <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {MOTIVOS.map((m, i) => (
-            <Reveal as="li" key={m.title} delay={i * 0.05}>
-              <GlassCard className="h-full p-6">
-                <span className="grid size-10 place-items-center rounded-xl border border-line bg-accent-soft text-accent"><m.icon className="size-5" aria-hidden /></span>
-                <h3 className="mt-5 text-lg font-semibold text-fg">{m.title}</h3>
-                <p className="mt-2 leading-relaxed text-muted">{m.text}</p>
-              </GlassCard>
-            </Reveal>
-          ))}
+          {MOTIVOS.map((m, i) => {
+            const isOpen = open === i;
+            const panelId = `motivo-${i}`;
+            return (
+              <Reveal as="li" key={m.title} delay={i * 0.05}>
+                <GlassCard className={cn("group relative h-full transition-colors", isOpen && "border-accent/50")}>
+                  <div className="p-6 pb-4">
+                    <span className="flex items-start justify-between gap-3">
+                      <span className="grid size-10 place-items-center rounded-xl border border-line bg-accent-soft text-accent"><m.icon className="size-5" aria-hidden /></span>
+                      <ChevronDown className={cn("mt-2 size-5 text-faint transition-transform duration-200 group-hover:text-accent", isOpen && "rotate-180 text-accent")} aria-hidden />
+                    </span>
+                    <h3 className="mt-5 text-lg font-semibold text-fg">
+                      {/* o botão cobre o card inteiro (after:inset-0): clicar em qualquer ponto abre */}
+                      <button
+                        type="button"
+                        aria-expanded={isOpen}
+                        aria-controls={panelId}
+                        onClick={() => setOpen(isOpen ? null : i)}
+                        className="text-left outline-none after:absolute after:inset-0 after:rounded-2xl focus-visible:after:ring-2 focus-visible:after:ring-accent"
+                      >
+                        {m.title}
+                      </button>
+                    </h3>
+                    <p className="mt-2 leading-relaxed text-muted">{m.text}</p>
+                    <span aria-hidden className="mt-3 inline-block text-sm font-medium text-accent">{isOpen ? "Mostrar menos" : "Saiba mais"}</span>
+                  </div>
+                  <AnimatePresence initial={false}>
+                    {isOpen && (
+                      <motion.div
+                        id={panelId}
+                        key="painel"
+                        initial={{ height: 0, opacity: 0 }}
+                        animate={{ height: "auto", opacity: 1 }}
+                        exit={{ height: 0, opacity: 0 }}
+                        transition={{ duration: 0.22, ease: "easeOut" }}
+                        className="overflow-hidden"
+                      >
+                        <div className="mx-6 mb-6 border-t border-line pt-4">
+                          <p className="leading-relaxed text-fg/90">{m.more}</p>
+                          <a href={m.href} className="relative z-10 mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-accent hover:underline">
+                            {m.cta}
+                            <ArrowUpRight className="size-4" aria-hidden />
+                          </a>
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </GlassCard>
+              </Reveal>
+            );
+          })}
         </ul>
       </Container>
     </section>
