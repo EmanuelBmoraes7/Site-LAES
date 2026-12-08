@@ -1,4 +1,4 @@
-import logoUrl from "../../assets/logo-laes-192.png";
+import logoUrl from "../../assets/logo-laes.svg";
 
 /** Logotipo oficial da LAES (escudo) + nome. A imagem vai embutida no código (funciona em qualquer hospedagem). */
 export function Logo() {

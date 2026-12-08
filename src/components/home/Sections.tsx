@@ -18,7 +18,7 @@ import { SectionHeading } from "../ui/SectionHeading";
 import { Empty, ExampleBadge, LoadError, Loading } from "../ui/States";
 import { Txt } from "../ui/Txt";
 import { CrestScene } from "./CrestScene";
-import logoUrl from "../../assets/logo-laes-192.png";
+import logoUrl from "../../assets/logo-laes.svg";
 
 const sec = "py-16 sm:py-24";
 

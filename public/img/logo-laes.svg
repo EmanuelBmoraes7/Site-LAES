@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 940" role="img" aria-label="Logo da LAES">
+  <circle cx="470" cy="470" r="470" fill="#fff"/>
+  <circle cx="470" cy="470" r="456" fill="#211752"/>
+  <text x="470" y="194" fill="#fff" font-family="Geist, 'Geist Variable', Montserrat, Arial, sans-serif" font-size="38" font-weight="400" letter-spacing="5" text-anchor="middle">LIGA ACADÊMICA</text>
+  <g fill="none" stroke="#fff" stroke-linejoin="round" stroke-linecap="round">
+    <!-- escudo -->
+    <path stroke-width="13" d="M240 224H700V630Q700 690 640 745Q570 800 470 832Q370 800 300 745Q240 690 240 630Z"/>
+    <!-- trilhas -->
+    <g stroke-width="10">
+      <path d="M240 505H374"/>
+      <path d="M240 565H372L410 603H455"/>
+      <path d="M240 645H312"/>
+      <path d="M700 515H632L590 468H543"/>
+      <path d="M700 570H575L530 523H483"/>
+      <path d="M700 612H542L482 672H418"/>
+      <path d="M612 745H578L546 710H523"/>
+      <path d="M380 780V768L407 740H422"/>
+    </g>
+    <g stroke-width="9" fill="#211752">
+      <circle cx="387" cy="505" r="13"/><circle cx="468" cy="604" r="13"/><circle cx="325" cy="645" r="13"/>
+      <circle cx="530" cy="467" r="13"/><circle cx="470" cy="522" r="13"/><circle cx="405" cy="672" r="13"/>
+      <circle cx="510" cy="710" r="13"/><circle cx="435" cy="740" r="13"/>
+    </g>
+  </g>
+  <!-- LAES -->
+  <path fill="#fff" d="M371 382L405 270H431L465 382H439L418 312L397 382Z"/>
+  <g fill="none" stroke="#fff" stroke-width="26" stroke-linejoin="miter" stroke-linecap="butt">
+    <path d="M313 270V369H380"/>
+    <path d="M548 283H471V369H548M471 326H537"/>
+    <path d="M634 283H580Q560 283 560 304Q560 326 582 326H612Q636 326 636 348Q636 369 612 369H556"/>
+  </g>
+</svg>

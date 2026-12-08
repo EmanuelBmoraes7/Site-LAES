@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Pause, Play } from "lucide-react";
 import { cn } from "../../lib/utils";
 import crestMaskUrl from "../../assets/crest-mask.png";
-import logoUrl from "../../assets/logo-laes-512.png";
+import logoUrl from "../../assets/logo-laes.svg";
 import { FRAG, VERT, loadImage, rand, shapeCrest, shapeHelix, shapeLattice, shapeScatter, shapeSphere, shapeText } from "./shapes";
 
 /* =========================================================
